@@ -1,0 +1,117 @@
+
+/* =================================
+   OUR LITTLE WORLD
+   Magical Birthday Island
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Georgia', serif;
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            #574b86 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #10152e 0%,
+            #29234e 55%,
+            #49345d 100%
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Main birthday welcome */
+
+h1 {
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: #ffe5b4;
+
+    text-shadow:
+        0 0 10px #ffb6c1,
+        0 0 25px #d9a7ff;
+
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* Welcome message */
+
+p {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #f4e8ff;
+    letter-spacing: 1px;
+}
+
+/* Magical floating lights */
+
+body::before {
+    content: "✦     ✧       ✦       ✧";
+    position: fixed;
+    top: 12%;
+    left: 0;
+    width: 100%;
+    font-size: 25px;
+    color: #ffe6a7;
+    letter-spacing: 20px;
+    opacity: 0.8;
+    animation: float 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Glowing animation */
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ffb6c1;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px #ffb6c1,
+            0 0 40px #c9a0ff;
+    }
+}
+
+/* Floating animation */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}
